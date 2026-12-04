@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "427644683250",
+    "project_id": "scg-sms-gateway",
+    "storage_bucket": "scg-sms-gateway.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:427644683250:android:5c72ff7a5086360422a16b",
+        "android_client_info": {
+          "package_name": "com.vernu.sms"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFLAomgYmFghH72C1kna0WDcR55CHWmNo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
