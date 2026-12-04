@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['android/**', '.github/workflows/scg-apk.yaml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +26,15 @@ jobs:
           chmod +x android/gradlew
           cd android
           ./gradlew assembleProdDirectDebug
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/prodDirect/debug/*.apk scg-sms-gateway.apk
+      - name: Publish download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: SCG SMS Gateway build ${{ github.run_number }}
+          files: scg-sms-gateway.apk
+          make_latest: true
       - uses: actions/upload-artifact@v4
         with:
           name: scg-sms-gateway-apk
