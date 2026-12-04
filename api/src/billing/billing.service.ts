@@ -133,6 +133,25 @@ const LIMIT_HIT_LOG_MAX_KEYS = 10_000
 
 @Injectable()
 export class BillingService {
+  // Self-hosted (SCG): no billing. Make sure an unlimited "free" plan exists and accounts
+  // never wait on an email verification this server can't send.
+  async onModuleInit() {
+    if (process.env.SELF_HOSTED !== 'true') return
+    try {
+      await this.planModel.updateOne(
+        { name: 'free' },
+        { $set: { dailyLimit: -1, monthlyLimit: -1, bulkSendLimit: -1, deviceLimit: -1, webhookLimit: 10, monthlyPrice: 0, yearlyPrice: 0, isActive: true } },
+        { upsert: true },
+      )
+      await this.userModel.updateMany(
+        { emailVerifiedAt: null, emailVerificationWaivedAt: null },
+        { $set: { emailVerificationWaivedAt: new Date() } },
+      )
+    } catch (error) {
+      console.error('self-hosted setup failed', error)
+    }
+  }
+
   private polarApi: Polar
   private limitHitLog = new Map<string, { at: number; suppressed: number }>()
 
